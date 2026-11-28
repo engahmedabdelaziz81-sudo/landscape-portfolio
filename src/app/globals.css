@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* ── Design tokens ─────────────────────────────────────────── */
+@theme {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --color-forest-950: #0c1a13;
+  --color-forest-900: #12261b;
+  --color-forest-800: #1a3427;
+  --color-forest-700: #244634;
+  --color-forest-600: #335c45;
+  --color-moss-500: #5b7d5f;
+  --color-sage-300: #b3c2a8;
+  --color-sage-100: #e3e9dc;
+
+  --color-ivory: #faf8f3;
+  --color-sand-50: #f6f1e7;
+  --color-sand-100: #efe6d4;
+  --color-sand-200: #e3d4b6;
+  --color-sand-400: #c8ad7f;
+  --color-sand-600: #9a7d4e;
+
+  --color-ink: #17211b;
+  --color-ink-soft: #4b5750;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* CSS-only entrance for above-the-fold content (visible before JS loads). */
+  --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    @apply bg-forest-700 text-ivory;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sand-400);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+  @media (min-width: 640px) {
+    padding-inline: 2rem;
+  }
+  @media (min-width: 1024px) {
+    padding-inline: 3rem;
+  }
+}
+
+/* Subtle organic grain used on dark sections */
+@utility grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
