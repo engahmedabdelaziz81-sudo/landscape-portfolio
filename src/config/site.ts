@@ -7,10 +7,10 @@
  */
 
 export const siteConfig = {
-  /** PLACEHOLDER — your full name as it should appear on the site. */
-  name: "Eng. Your Name",
+  /** Your full name as it should appear on the site. */
+  name: "Eng. Ahmed Abdelaziz",
   /** Two letters shown in the logo mark. */
-  initials: "YN",
+  initials: "AA",
   /** Professional title shown under your name. */
   title: "Senior Landscape Engineer",
   tagline: "Landscape Construction · Softscape · Irrigation · Resort Landscaping",
