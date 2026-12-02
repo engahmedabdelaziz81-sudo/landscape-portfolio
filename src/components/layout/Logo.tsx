@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 export function Logo({ tone = "dark", onClick }: { tone?: "dark" | "light"; onClick?: () => void }) {
   const light = tone === "light";
   return (
-    <Link href="/" onClick={onClick} className="group flex items-center gap-3" aria-label={`${siteConfig.name} — home`}>
+    <Link href="/" onClick={onClick} className="group flex shrink-0 items-center gap-3" aria-label={`${siteConfig.name} — home`}>
       <span
         aria-hidden
         className={cn(
@@ -19,7 +19,9 @@ export function Logo({ tone = "dark", onClick }: { tone?: "dark" | "light"; onCl
         </svg>
       </span>
       <span className="leading-tight">
-        <span className={cn("block font-display text-base font-medium", light ? "text-ivory" : "text-forest-900")}>
+        <span
+          className={cn("block whitespace-nowrap font-display text-base font-medium", light ? "text-ivory" : "text-forest-900")}
+        >
           {siteConfig.name}
         </span>
         <span
